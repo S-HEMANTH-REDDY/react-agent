@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "question": "What is 15% of 2400?",
+    "expected_keywords": ["360"],
+    "category": "math"
+  },
+  {
+    "id": 2,
+    "question": "What is PyTorch and who developed it?",
+    "expected_keywords": ["meta", "pytorch", "framework", "machine learning"],
+    "category": "lookup"
+  },
+  {
+    "id": 3,
+    "question": "What is the ReAct framework for AI agents?",
+    "expected_keywords": ["reasoning", "acting", "tool", "chain-of-thought"],
+    "category": "lookup"
+  },
+  {
+    "id": 4,
+    "question": "What is 2 to the power of 16?",
+    "expected_keywords": ["65536"],
+    "category": "math"
+  },
+  {
+    "id": 5,
+    "question": "What is RAG and what problem does it solve for language models?",
+    "expected_keywords": ["retrieval", "generation", "augmented", "document"],
+    "category": "search"
+  },
+  {
+    "id": 6,
+    "question": "Calculate the square root of 225 and then add 40 to it.",
+    "expected_keywords": ["55"],
+    "category": "math"
+  },
+  {
+    "id": 7,
+    "question": "What is Pydantic and what is it commonly used with?",
+    "expected_keywords": ["validation", "fastapi", "type", "pydantic"],
+    "category": "lookup"
+  },
+  {
+    "id": 8,
+    "question": "What does IFAS stand for and at which university is it located?",
+    "expected_keywords": ["institute", "food", "agricultural", "florida"],
+    "category": "search"
+  },
+  {
+    "id": 9,
+    "question": "What is 17 squared plus 24 squared?",
+    "expected_keywords": ["865"],
+    "category": "math"
+  },
+  {
+    "id": 10,
+    "question": "What is the Transformer architecture and when was it introduced?",
+    "expected_keywords": ["attention", "2017", "vaswani", "self-attention"],
+    "category": "lookup"
+  },
+  {
+    "id": 11,
+    "question": "What is KV cache and why does it matter for LLM inference?",
+    "expected_keywords": ["key", "value", "recomputation", "decoding", "latency"],
+    "category": "search"
+  },
+  {
+    "id": 12,
+    "question": "What is 144 divided by 12, then multiplied by 7?",
+    "expected_keywords": ["84"],
+    "category": "math"
+  },
+  {
+    "id": 13,
+    "question": "What is Apache Kafka used for?",
+    "expected_keywords": ["streaming", "event", "distributed", "throughput"],
+    "category": "lookup"
+  },
+  {
+    "id": 14,
+    "question": "What is Docker and how does it differ from a virtual machine?",
+    "expected_keywords": ["container", "os", "kernel", "portable"],
+    "category": "lookup"
+  },
+  {
+    "id": 15,
+    "question": "A neural network layer has 512 neurons. If the next layer has half as many, and the layer after that has double the second layer, how many neurons does the third layer have?",
+    "expected_keywords": ["512"],
+    "category": "math"
+  },
+  {
+    "id": 16,
+    "question": "What is Redis and what are its main use cases?",
+    "expected_keywords": ["in-memory", "cache", "pub/sub", "sorted"],
+    "category": "lookup"
+  },
+  {
+    "id": 17,
+    "question": "What is LangGraph and how does it relate to multi-agent systems?",
+    "expected_keywords": ["graph", "stateful", "agent", "langchain"],
+    "category": "search"
+  },
+  {
+    "id": 18,
+    "question": "What is 1024 multiplied by 1024?",
+    "expected_keywords": ["1048576"],
+    "category": "math"
+  },
+  {
+    "id": 19,
+    "question": "What is CUDA and what company develops it?",
+    "expected_keywords": ["nvidia", "gpu", "parallel", "cuda"],
+    "category": "lookup"
+  },
+  {
+    "id": 20,
+    "question": "What is vLLM and what technique does it use to improve throughput?",
+    "expected_keywords": ["pagedattention", "kv", "memory", "throughput"],
+    "category": "search"
+  },
+  {
+    "id": 21,
+    "question": "If a model achieves 78% task success on 30 tasks, how many tasks did it complete successfully?",
+    "expected_keywords": ["23"],
+    "category": "math"
+  },
+  {
+    "id": 22,
+    "question": "What is FastAPI and what are its main features?",
+    "expected_keywords": ["api", "pydantic", "openapi", "async"],
+    "category": "lookup"
+  },
+  {
+    "id": 23,
+    "question": "What is Prometheus used for in software systems?",
+    "expected_keywords": ["monitoring", "metrics", "time-series", "alerting"],
+    "category": "lookup"
+  },
+  {
+    "id": 24,
+    "question": "A GPU processes 3200 events per second. How many events does it process in 45 seconds?",
+    "expected_keywords": ["144000"],
+    "category": "math"
+  },
+  {
+    "id": 25,
+    "question": "What is OpenAI and what are they known for?",
+    "expected_keywords": ["gpt", "language model", "ai", "research"],
+    "category": "lookup"
+  },
+  {
+    "id": 26,
+    "question": "What is the University of Florida known for in research?",
+    "expected_keywords": ["gainesville", "florida", "research", "public"],
+    "category": "search"
+  },
+  {
+    "id": 27,
+    "question": "What is the sum of all integers from 1 to 100?",
+    "expected_keywords": ["5050"],
+    "category": "math"
+  },
+  {
+    "id": 28,
+    "question": "What is Kubernetes used for?",
+    "expected_keywords": ["container", "orchestration", "deployment", "scaling"],
+    "category": "lookup"
+  },
+  {
+    "id": 29,
+    "question": "If latency drops from 42 minutes to 27 minutes, what is the percentage reduction rounded to one decimal place?",
+    "expected_keywords": ["35.7"],
+    "category": "math"
+  },
+  {
+    "id": 30,
+    "question": "What is a large language model (LLM) and how are they trained?",
+    "expected_keywords": ["neural", "text", "parameters", "pre-trained"],
+    "category": "lookup"
+  }
+]
