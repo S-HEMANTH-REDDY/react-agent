@@ -7,7 +7,9 @@ malformed or hallucinated arguments are rejected and retried rather than
 silently passed through.
 """
 
+import ast
 import math
+import operator
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -178,44 +180,76 @@ def lookup(term: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Calculator — safe expression evaluator
+# Calculator: arithmetic on an allow-list of AST nodes (no eval)
 # ---------------------------------------------------------------------------
 
-_SAFE_BUILTINS: dict[str, Any] = {
+_FUNCTIONS: dict[str, Any] = {
     "abs": abs,
     "round": round,
     "min": min,
     "max": max,
-    "sum": sum,
     "pow": pow,
     "sqrt": math.sqrt,
     "log": math.log,
     "log2": math.log2,
     "log10": math.log10,
-    "pi": math.pi,
-    "e": math.e,
     "ceil": math.ceil,
     "floor": math.floor,
     "int": int,
     "float": float,
 }
+_CONSTANTS = {"pi": math.pi, "e": math.e}
+_BINARY = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+}
+_UNARY = {ast.UAdd: operator.pos, ast.USub: operator.neg}
+_MAX_EXPONENT = 1000  # keeps 9**9**9-style inputs from hanging the agent
 
-_FORBIDDEN_TOKENS = ("__", "import", "exec", "eval", "open", "os", "sys", "subprocess")
+
+def _evaluate(node: ast.AST) -> Any:
+    if isinstance(node, ast.Expression):
+        return _evaluate(node.body)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return node.value
+    if isinstance(node, ast.Name) and node.id in _CONSTANTS:
+        return _CONSTANTS[node.id]
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY:
+        return _UNARY[type(node.op)](_evaluate(node.operand))
+    if isinstance(node, ast.BinOp) and type(node.op) in _BINARY:
+        left, right = _evaluate(node.left), _evaluate(node.right)
+        if isinstance(node.op, ast.Pow) and abs(right) > _MAX_EXPONENT:
+            raise ValueError(f"exponent larger than {_MAX_EXPONENT}")
+        return _BINARY[type(node.op)](left, right)
+    if (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id in _FUNCTIONS
+        and not node.keywords
+    ):
+        args = [_evaluate(a) for a in node.args]
+        if node.func.id == "pow" and len(args) >= 2 and abs(args[1]) > _MAX_EXPONENT:
+            raise ValueError(f"exponent larger than {_MAX_EXPONENT}")
+        return _FUNCTIONS[node.func.id](*args)
+    raise ValueError(f"unsupported syntax: {type(node).__name__}")
 
 
 def calculator(expression: str) -> str:
     expr = expression.strip()
-    if any(tok in expr for tok in _FORBIDDEN_TOKENS):
-        return "Error: unsafe expression rejected."
     try:
-        result = eval(expr, {"__builtins__": {}}, _SAFE_BUILTINS)  # noqa: S307
-        if isinstance(result, float) and result == int(result):
-            return str(int(result))
-        return str(result)
+        result = _evaluate(ast.parse(expr, mode="eval"))
     except ZeroDivisionError:
         return "Error: division by zero."
-    except Exception as exc:
+    except (SyntaxError, ValueError, TypeError, OverflowError) as exc:
         return f"Error evaluating '{expr}': {exc}"
+    if isinstance(result, float) and result.is_integer():
+        return str(int(result))
+    return str(result)
 
 
 # ---------------------------------------------------------------------------

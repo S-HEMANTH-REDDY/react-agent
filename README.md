@@ -28,7 +28,7 @@ Question
 |------|-------------|
 | `search_docs` | BM25 keyword search over an in-memory document store |
 | `lookup` | Inline knowledge-base lookup for definitions and concepts |
-| `calculator` | Safe `eval`-based expression evaluator (no builtins, no IO) |
+| `calculator` | Arithmetic over an allow-list of AST nodes and math functions; no `eval`, exponents capped |
 | `final_answer` | Submits the final answer — triggers loop exit |
 
 ### Reliability features
@@ -77,7 +77,7 @@ After running `python eval.py`, the harness reports:
 - **Average tokens per task** — cost proxy
 - **Per-category breakdown** — shows where the planner struggles
 
-> Fill in your measured numbers here after running the eval.
+The eval calls the OpenAI API, so it needs `OPENAI_API_KEY` and costs a few cents per run.
 
 ## Project structure
 
@@ -88,9 +88,17 @@ react-agent/
 ├── config.py         # Settings via pydantic-settings (.env)
 ├── eval.py           # Evaluation harness
 ├── eval_tasks.json   # 30 multi-step tasks with expected keywords
+├── tests/            # offline unit tests for the tools (pytest)
 ├── main.py           # Interactive CLI
 ├── requirements.txt
 └── .env.example
+```
+
+## Tests
+
+```bash
+pip install -r requirements.txt pytest
+pytest -q          # offline: calculator safety, search, schemas (also run in CI)
 ```
 
 ## Design decisions
