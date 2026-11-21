@@ -43,7 +43,7 @@ Question
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/S-HEMANTH-REDDY/react-agent.git
+git clone https://github.com/Hemanth-UF-CS/react-agent.git
 cd react-agent
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
